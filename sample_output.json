@@ -1,0 +1,49 @@
+{
+  "count": 2,
+  "sourceUrl": "",
+  "attemptedPages": 0,
+  "stopReason": "",
+  "generatedAt": "2026-05-07T16:44:50-0400",
+  "properties": [
+    {
+      "source": "zillow",
+      "zpid": "101",
+      "address": "100 Demo St, Indianapolis, IN 46201",
+      "price": 125000.0,
+      "zestimate": 190000.0,
+      "rentZestimate": 1550.0,
+      "beds": 3.0,
+      "baths": 2.0,
+      "sqft": 1320.0,
+      "lotArea": null,
+      "status": "For sale",
+      "daysOnMarket": 51.0,
+      "url": "https://www.zillow.com/homedetails/100-Demo-St/101_zpid/",
+      "image": null,
+      "brokerName": null,
+      "latitude": null,
+      "longitude": null,
+      "scrapedAt": "2026-05-07T16:44:50-0400"
+    },
+    {
+      "source": "zillow",
+      "zpid": "102",
+      "address": "200 Demo Ave, Indianapolis, IN 46201",
+      "price": 164900.0,
+      "zestimate": 212000.0,
+      "rentZestimate": 1725.0,
+      "beds": 4.0,
+      "baths": 2.0,
+      "sqft": 1760.0,
+      "lotArea": null,
+      "status": "For sale",
+      "daysOnMarket": 18.0,
+      "url": "https://www.zillow.com/homedetails/200-Demo-Ave/102_zpid/",
+      "image": null,
+      "brokerName": null,
+      "latitude": null,
+      "longitude": null,
+      "scrapedAt": "2026-05-07T16:44:50-0400"
+    }
+  ]
+}

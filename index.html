@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Real Estate Deal Finder</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>Deal Finder</h1>
+        <p>Flips y rentals desde Zillow</p>
+      </div>
+      <div class="top-actions">
+        <label class="button secondary">
+          Importar JSON
+          <input id="fileInput" type="file" accept=".json,application/json" hidden />
+        </label>
+        <button id="sampleBtn" class="button secondary" type="button">Demo</button>
+        <button id="exportCsvBtn" class="button secondary" type="button">CSV</button>
+        <button id="exportJsonBtn" class="button secondary" type="button">JSON</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar">
+        <section class="panel">
+          <h2>Modelo</h2>
+          <div class="field">
+            <label for="strategy">Estrategia</label>
+            <select id="strategy">
+              <option value="flip">Flip</option>
+              <option value="rental">Rental</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="arvBump">ARV fallback %</label>
+            <input id="arvBump" type="number" min="-50" max="100" step="1" value="12" />
+          </div>
+          <div class="field">
+            <label for="maxOfferPct">Regla MAO %</label>
+            <input id="maxOfferPct" type="number" min="40" max="95" step="1" value="70" />
+          </div>
+          <div class="field">
+            <label for="repairPerSqft">Rehab $/sqft</label>
+            <input id="repairPerSqft" type="number" min="0" step="1" value="28" />
+          </div>
+          <div class="field">
+            <label for="buyClosingPct">Closing compra %</label>
+            <input id="buyClosingPct" type="number" min="0" max="15" step="0.1" value="2.0" />
+          </div>
+          <div class="field">
+            <label for="sellClosingPct">Closing venta %</label>
+            <input id="sellClosingPct" type="number" min="0" max="15" step="0.1" value="2.0" />
+          </div>
+          <div class="field">
+            <label for="agentPct">Agente venta %</label>
+            <input id="agentPct" type="number" min="0" max="10" step="0.1" value="5.5" />
+          </div>
+          <div class="field">
+            <label for="holdMonths">Holding meses</label>
+            <input id="holdMonths" type="number" min="0" max="36" step="1" value="5" />
+          </div>
+          <div class="field">
+            <label for="holdMonthly">Holding $/mes</label>
+            <input id="holdMonthly" type="number" min="0" step="25" value="650" />
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Comps</h2>
+          <div class="field">
+            <label for="useComps">ARV</label>
+            <select id="useComps">
+              <option value="yes">Usar comps</option>
+              <option value="no">Usar Zestimate</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="compRadiusMiles">Radio millas</label>
+            <input id="compRadiusMiles" type="number" min="0.1" max="5" step="0.1" value="0.75" />
+          </div>
+          <div class="field">
+            <label for="compSqftTolerancePct">Sqft tolerancia %</label>
+            <input id="compSqftTolerancePct" type="number" min="5" max="100" step="5" value="30" />
+          </div>
+          <div class="field">
+            <label for="compMinCount">Min comps</label>
+            <input id="compMinCount" type="number" min="1" max="20" step="1" value="3" />
+          </div>
+          <div class="field">
+            <label for="compMaxCount">Max comps</label>
+            <input id="compMaxCount" type="number" min="3" max="50" step="1" value="8" />
+          </div>
+          <div class="field">
+            <label for="compMinPrice">Min precio comp</label>
+            <input id="compMinPrice" type="number" min="0" step="5000" value="50000" />
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Financing</h2>
+          <div class="field">
+            <label for="downPct">Down payment %</label>
+            <input id="downPct" type="number" min="0" max="100" step="1" value="25" />
+          </div>
+          <div class="field">
+            <label for="aprPct">Interés APR %</label>
+            <input id="aprPct" type="number" min="0" max="25" step="0.1" value="10.5" />
+          </div>
+          <div class="field">
+            <label for="pointsPct">Points %</label>
+            <input id="pointsPct" type="number" min="0" max="10" step="0.1" value="2.0" />
+          </div>
+          <div class="field">
+            <label for="loanYears">Loan años</label>
+            <input id="loanYears" type="number" min="1" max="40" step="1" value="30" />
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Rental</h2>
+          <div class="field">
+            <label for="vacancyPct">Vacancy %</label>
+            <input id="vacancyPct" type="number" min="0" max="35" step="0.5" value="7" />
+          </div>
+          <div class="field">
+            <label for="managementPct">Mgmt %</label>
+            <input id="managementPct" type="number" min="0" max="20" step="0.5" value="8" />
+          </div>
+          <div class="field">
+            <label for="taxInsuranceMonthly">Tax/ins $/mes</label>
+            <input id="taxInsuranceMonthly" type="number" min="0" step="25" value="425" />
+          </div>
+          <div class="field">
+            <label for="maintenancePct">Maint % renta</label>
+            <input id="maintenancePct" type="number" min="0" max="25" step="0.5" value="8" />
+          </div>
+        </section>
+      </aside>
+
+      <section class="workspace">
+        <div class="summary-grid" id="summaryGrid"></div>
+
+        <section class="toolbar">
+          <div class="searchbox">
+            <input id="searchInput" type="search" placeholder="Filtrar por address, status, broker..." />
+          </div>
+          <button id="addPropertyBtn" class="button primary" type="button">Añadir propiedad</button>
+          <button id="clearBtn" class="button danger" type="button">Limpiar</button>
+        </section>
+        <div id="resultMeta" class="result-meta"></div>
+
+        <section class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Score</th>
+                <th>Propiedad</th>
+                <th>Ask</th>
+                <th>ARV</th>
+                <th>Comps</th>
+                <th>Rehab</th>
+                <th>Profit</th>
+                <th>ROI</th>
+                <th>Rent</th>
+                <th>Cap</th>
+                <th>Cashflow</th>
+                <th>MAO</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="propertyRows"></tbody>
+          </table>
+          <div id="emptyState" class="empty-state">
+            <h2>Sin propiedades</h2>
+            <p>Importa el JSON del extractor o añade una propiedad manual.</p>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <dialog id="propertyDialog">
+      <form method="dialog" id="propertyForm">
+        <header>
+          <h2 id="dialogTitle">Propiedad</h2>
+          <button value="cancel" class="icon-btn" type="submit" aria-label="Cerrar">x</button>
+        </header>
+        <div class="form-grid">
+          <div class="field wide">
+            <label for="formAddress">Address</label>
+            <input id="formAddress" name="address" required />
+          </div>
+          <div class="field">
+            <label for="formPrice">Ask</label>
+            <input id="formPrice" name="price" type="number" min="0" step="1000" />
+          </div>
+          <div class="field">
+            <label for="formZestimate">ARV/Zestimate</label>
+            <input id="formZestimate" name="zestimate" type="number" min="0" step="1000" />
+          </div>
+          <div class="field">
+            <label for="formRent">Rent</label>
+            <input id="formRent" name="rentZestimate" type="number" min="0" step="50" />
+          </div>
+          <div class="field">
+            <label for="formSqft">Sqft</label>
+            <input id="formSqft" name="sqft" type="number" min="0" step="10" />
+          </div>
+          <div class="field">
+            <label for="formBeds">Beds</label>
+            <input id="formBeds" name="beds" type="number" min="0" step="0.5" />
+          </div>
+          <div class="field">
+            <label for="formBaths">Baths</label>
+            <input id="formBaths" name="baths" type="number" min="0" step="0.5" />
+          </div>
+          <div class="field">
+            <label for="formRepairs">Rehab override</label>
+            <input id="formRepairs" name="repairs" type="number" min="0" step="1000" />
+          </div>
+          <div class="field wide">
+            <label for="formUrl">URL</label>
+            <input id="formUrl" name="url" type="url" />
+          </div>
+          <div class="field wide">
+            <label for="formNotes">Notas</label>
+            <textarea id="formNotes" name="notes" rows="3"></textarea>
+          </div>
+        </div>
+        <footer>
+          <button value="cancel" class="button secondary" type="submit">Cancelar</button>
+          <button id="savePropertyBtn" value="default" class="button primary" type="submit">Guardar</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>

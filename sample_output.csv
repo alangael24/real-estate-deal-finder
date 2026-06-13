@@ -1,0 +1,3 @@
+source,zpid,address,price,zestimate,rentZestimate,beds,baths,sqft,lotArea,status,daysOnMarket,url,brokerName,latitude,longitude,scrapedAt
+zillow,101,"100 Demo St, Indianapolis, IN 46201",125000.0,190000.0,1550.0,3.0,2.0,1320.0,,For sale,51.0,https://www.zillow.com/homedetails/100-Demo-St/101_zpid/,,,,2026-05-07T16:44:50-0400
+zillow,102,"200 Demo Ave, Indianapolis, IN 46201",164900.0,212000.0,1725.0,4.0,2.0,1760.0,,For sale,18.0,https://www.zillow.com/homedetails/200-Demo-Ave/102_zpid/,,,,2026-05-07T16:44:50-0400

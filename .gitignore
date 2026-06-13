@@ -1,0 +1,37 @@
+# macOS / editor noise
+.DS_Store
+.idea/
+.vscode/
+
+# Python cache / local env
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Generated scraper outputs and large public-data dumps.
+# Keep the repo focused on the scraper code; regenerate these locally.
+*.csv
+*.json
+*.zip
+*.bin
+*.pdf
+*.xlsx
+*_checkpoint.json
+*_download.*
+*_zips.txt
+*_pending*.txt
+*_market.txt
+RealParcel_*
+real_property_*
+gateway_download.html
+national_rent_wage_analysis/
+tmp/
+
+# Small fixtures / example deliverables that are useful in the public repo.
+!sample_output.csv
+!sample_output.json
+!sample_zillow_like.html
+!denver_metro_3bed2bath_rent_best_100_final_20260607.csv
+!denver_metro_3bed2bath_rent_best_100_final_20260607.md
